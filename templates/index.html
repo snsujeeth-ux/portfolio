@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sujeeth Portfolio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav>
+
+        <h1 class="logo">Sujeeth</h1>
+
+        <ul>
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li><a href="#skills">Skills</a></li>
+
+            <li><a href="#projects">Projects</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <h2>Hello, I'm Sujeeth</h2>
+
+        <p>
+            Python Developer |
+            Full Stack Developer |
+            Student
+        </p>
+
+        <button>Hire Me</button>
+
+    </div>
+
+</section>
+
+<section id="about" class="about">
+
+    <h2>About Me</h2>
+
+    <p>
+        Passionate Full Stack Developer skilled in
+        Python, Flask, MySQL and Web Development.
+        I enjoy building professional websites
+        and database-driven applications.
+    </p>
+
+</section>
+
+<section id="skills" class="skills">
+
+    <h2>Skills</h2>
+
+    <div class="skill-box">
+
+        <div>Python</div>
+
+        <div>HTML</div>
+
+        <div>CSS</div>
+
+        <div>JavaScript</div>
+
+        <div>Flask</div>
+
+        <div>MySQL</div>
+
+    </div>
+
+</section>
+
+<section id="projects" class="projects">
+
+    <h2>Projects</h2>
+
+    <div class="project-card">
+
+        <h3>Professional Portfolio</h3>
+
+        <p>
+            Full Stack Portfolio Website using
+            Flask and MySQL.
+        </p>
+
+    </div>
+
+    <div class="project-card">
+
+        <h3>OCR Billing System</h3>
+
+        <p>
+            OCR + Excel + Flask automation project.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="contact" class="contact">
+
+    <h2>Contact Me</h2>
+
+    <div class="contact-info">
+
+        <p><strong>Email:</strong> sujeeth@gmail.com</p>
+
+        <p><strong>Phone:</strong> +91 9876543210</p>
+
+        <p><strong>Location:</strong> Tamil Nadu, India</p>
+
+        <p><strong>GitHub:</strong> github.com/sujeeth</p>
+
+    </div>
+
+    <form action="/submit" method="POST">
+
+        <select name="feedback_type" required>
+
+            <option value="">
+                Select Feedback Type
+            </option>
+
+            <option>
+                Project Review
+            </option>
+
+            <option>
+                Website Design
+            </option>
+
+            <option>
+                User Experience
+            </option>
+
+            <option>
+                Suggestion
+            </option>
+
+        </select>
+
+        <input type="number"
+               name="rating"
+               placeholder="Rating out of 10"
+               min="1"
+               max="10"
+               required>
+
+        <textarea name="feedback_message"
+                  placeholder="Enter your feedback"
+                  required>
+        </textarea>
+
+        <button type="submit">
+            Submit Feedback
+        </button>
+
+    </form>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 Sujeeth |
+        Full Stack Developer
+    </p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
