@@ -1,16 +1,22 @@
 from flask import Flask, render_template, request
-import mysql.connector
+import sqlite3
 
 app = Flask(__name__)
 
-db = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="2008",
-    database="portfolio_db"
-)
+# Create database
+conn = sqlite3.connect("feedback.db", check_same_thread=False)
+cursor = conn.cursor()
 
-cursor = db.cursor()
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS feedback(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    feedback_type TEXT,
+    rating TEXT,
+    feedback TEXT
+)
+""")
+
+conn.commit()
 
 @app.route('/')
 def home():
@@ -19,26 +25,18 @@ def home():
 @app.route('/submit', methods=['POST'])
 def submit():
 
-    feedback_type = request.form['feedback_type']
-    rating = request.form['rating']
-    feedback_message = request.form['feedback_message']
+    feedback_type = request.form.get('feedback_type')
+    rating = request.form.get('rating')
+    feedback = request.form.get('feedback')
 
-    sql = """
-    INSERT INTO feedback
-    (feedback_type, rating, feedback_message)
-    VALUES (%s, %s, %s)
-    """
-
-    values = (
-        feedback_type,
-        rating,
-        feedback_message
+    cursor.execute(
+        "INSERT INTO feedback(feedback_type, rating, feedback) VALUES (?, ?, ?)",
+        (feedback_type, rating, feedback)
     )
 
-    cursor.execute(sql, values)
-
-    db.commit()
+    conn.commit()
 
     return "Feedback Submitted Successfully!"
 
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=10000)
